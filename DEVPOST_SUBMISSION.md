@@ -14,6 +14,21 @@
 
 ---
 
+## Verification, Demo Video & Portal Status
+
+- **Live Production Jira Verification (`KAN-1`)**: Verified in `production` (`v2.0.0`, **Runs on Atlassian** eligible) on `https://kestrel-devtools.atlassian.net/browse/KAN-1` — the Jira UI Kit 2 Issue Panel (`Kestrel AI Guard`) renders `BLOCK · 0/100`, detects `8/8` findings, runs Quick Snippet Audit, and writes back the structured Zero-Echo ADF remediation comment. Note: Rovo Chat UI is not provisioned on that test Jira site, so the demo video does not misrepresent Rovo Chat as recorded live.
+- **Automated Verification**: `14/14` unit + manifest tests passing (`npm test`), and `@forge/manifest` validation (`npm run lint:manifest`) passes with `0` errors.
+- **Demo Video (`demo/codegeist-demo-final.mp4`)**: Rendered locally (`1280x720`, H.264 + AAC, `190.63s` / `3m 11s`, `9,093,177` bytes, strictly `<4` minutes) with English narration and burned-in subtitles synced to `demo/voiceover-en.srt`, showcasing a local UI Kit 2 Issue Panel preview backed by real `guard-engine.mjs` output alongside the live public GitHub repository (`manifest.yml` & `skills/kestrel-ai-guard/SKILL.md`) and live `14/14` test output.
+- **YouTube Studio Upload Status**: **Pending Owner Upload (Auth Blocker)** — probing `https://studio.youtube.com/` in system Chrome hit Google Sign-In (`https://accounts.google.com/v3/signin/identifier?...`) while the existing YouTube Studio browser profile remained OS-locked by an active Chrome session; stopped cleanly without bypassing.
+  - **Upload-Ready YouTube Metadata (Zero-PII)**:
+    - **File**: `demo/codegeist-demo-final.mp4`
+    - **Title**: `Kestrel AI Guard — Deterministic Security & Rovo MCP Guardrails for Jira (Codegeist 2026)`
+    - **Description**: `Kestrel AI Guard is an Atlassian Forge app (Runs on Atlassian, Node.js 22) unifying a native Jira UI Kit 2 Issue Panel, Rovo Custom Agent (rovo:agent), Rovo Skill (rovo:skill + open-source SKILL.md), and Atlassian Rovo MCP Server (rovo:mcp) to catch Rules File Backdoors (U+E0000-U+E007F Unicode tags, BiDi overrides, stealth HTML prompt injections), leaked credentials (Zero-Echo), unpinned npx MCP servers, and token bloat. Source: https://github.com/augustfu-droid/codegeist-kestrel-guard`
+    - **Visibility / Audience**: `Public` · `No, it's not made for kids`
+- **Devpost Portal Status (`https://codegeist2026.devpost.com/`)**: **Pending Owner Check & Final Submit (Cloudflare Blocker)** — probing `https://codegeist2026.devpost.com/` with system Chrome returned `HTTP 403` Cloudflare security verification; stopped cleanly without bypassing. All Devpost copy-paste fields below are ready for the owner's final submit.
+
+---
+
 ## Copy-Paste Devpost Project Description
 
 ### Inspiration
@@ -45,13 +60,13 @@ Engineering teams now rely on AI coding agents every day, pasting `CLAUDE.md`, `
 
 ---
 
-## Under-5-Minute Demo Video Script (YouTube Public Upload)
+## Under-4-Minute Demo Video Script (`demo/voiceover-en.srt`, `3m 11s`)
 
-- **0:00–0:35 (Problem & Hook)**: Show a seemingly normal Jira ticket containing an AI coding rule snippet and an `mcp.json` block. Explain how invisible Unicode Tag characters (`U+E0000–U+E007F`), stealth HTML comments, unpinned `npx` packages, and leaked keys slip past human code review.
-- **0:35–1:45 (Jira UI Kit 2 Issue Panel Live Demo)**: Open the Jira issue and expand **Kestrel AI Guard**. Show the instant `BLOCK` / score badge, decoded hidden Unicode tag alert, Zero-Echo secret finding, and embedded `mcp.json` unpinned `npx` + plain `http://` warnings. Click **Post Remediation Checklist to Issue** and show the formatted ADF checklist comment appear on the ticket.
-- **1:45–2:45 (Quick Snippet Audit Inside Jira)**: Switch to the Quick Snippet tab, paste a conflicting `CLAUDE.md` (`use pnpm` vs `use npm`) + stealth HTML comment, click **Run Audit**, and show real-time conflict & token bloat reporting.
-- **2:45–3:50 (Rovo Custom Agent + Rovo Skill)**: Open **Atlassian Rovo Chat**, select **Kestrel AI Guard**, click a conversation starter (`"Audit this Jira issue for prompt injection, hidden Unicode, or leaked secrets"`), and show Rovo invoking `audit-jira-issue` and `generate-fix-plan`.
-- **3:50–4:40 (Rovo MCP + Open-Source `SKILL.md`)**: Show `manifest.yml` (`rovo:mcp` + `rovo:skill`) and `skills/kestrel-ai-guard/SKILL.md`, demonstrate how Claude Code / Cursor / Codex connect to the Atlassian Rovo MCP server to run the same deterministic audit tools, and close with the MIT GitHub repo & test run.
+- **0:00–0:28 (Problem & Hook)**: Explain how AI coding rule files (`CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `mcp.json`) pasted into Jira tickets introduce Rules File Backdoors—invisible Unicode Tag smuggling (`U+E0000–U+E007F`), stealth HTML prompt injections, hardcoded secrets, unpinned `npx` packages, and bloated context rules.
+- **0:28–0:51 (Forge Unified Architecture)**: Introduce **Kestrel AI Guard**, running 100% on Atlassian (`nodejs22.x`) and unifying a native Jira UI Kit 2 Issue Panel, `rovo:agent`, `rovo:skill`, and `rovo:mcp` in a single `manifest.yml`.
+- **0:51–1:54 (Jira UI Kit 2 Issue Panel Preview — Backed by `guard-engine.mjs`)**: Walk through a local UI Kit 2 Issue Panel preview driven by real deterministic `guard-engine.mjs` output (`BLOCK · 0/100`, 8/8 findings): decoded hidden Unicode Tag payload, stealth HTML prompt injection, `--no-verify` directive, `pnpm` vs `npm` contradiction, and embedded `mcpServers` risks (`http://`, unpinned `npx`, Zero-Echo redacted `API_TOKEN`).
+- **1:54–2:30 (ADF Remediation & Quick Snippet Audit)**: Show the one-click **Post Remediation Checklist to Issue** Zero-Echo Atlassian Document Format output and switch to the **Quick Snippet Audit** tab to inspect security findings alongside UTF-8 byte counts and offline estimated token overhead.
+- **2:30–3:11 (Live GitHub `manifest.yml` + `SKILL.md` + `14/14` Verification)**: Show the public GitHub repository's `manifest.yml` (`rovo:agent`, `rovo:mcp`, `rovo:skill`, 5 `action` modules) and `skills/kestrel-ai-guard/SKILL.md` for Claude Code / Cursor / Codex MCP integration, closing with `14/14` passing unit tests, `0`-error `@forge/manifest` validation, and the Forge Sharing install link.
 
 ---
 

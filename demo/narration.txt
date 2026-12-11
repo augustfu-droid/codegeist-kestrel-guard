@@ -1,0 +1,15 @@
+Modern engineering teams paste AI coding rule files like CLAUDE.md, AGENTS.md, dot-cursorrules, and MCP configs into Jira tickets every single day. To a human reviewer, these snippets look harmless, yet they open the door to Rules File Backdoors: invisible Unicode Tag smuggling, stealth HTML prompt injections, hardcoded keys, unpinned npx packages, and bloated context rules.
+
+Meet Kestrel AI Guard — an Atlassian Forge app built for Codegeist 2026 that runs one hundred percent on Atlassian with zero external data egress. In a single manifest, it unifies a native Jira UI Kit 2 Issue Panel, a Rovo Custom Agent, a reusable Rovo Skill, and an Atlassian Rovo MCP server.
+
+Let's walk through the Jira UI Kit 2 Issue Panel using a local preview backed by real deterministic output from guard-engine.mjs. When an engineer opens a ticket containing a poisoned rule snippet and an embedded mcp.json block, Kestrel AI Guard scans the summary, Atlassian Document Format description, and comments in milliseconds, flagging a red BLOCK verdict with a score of zero out of one hundred.
+
+Look closely at the findings list. First, Kestrel AI Guard detects invisible Unicode Tag characters hidden mid-sentence and safely decodes the smuggled payload. Next, it flags the stealth HTML prompt injection, the dangerous no-verify flag, and a package-manager contradiction between pnpm and npm. It also extracts the embedded mcpServers block, catching an unencrypted HTTP endpoint, an unpinned npx package, and a hardcoded API token while strictly enforcing Zero-Echo redaction.
+
+With one click on Post Remediation Checklist to Issue, Kestrel AI Guard formats a prioritized, Zero-Echo Atlassian Document Format checklist so the engineering team can resolve every critical and high-severity issue before merge.
+
+Inside the Quick Snippet Audit tab, developers can paste any CLAUDE.md, AGENTS.md, or mcp.json snippet on demand, run the deterministic engine, and immediately inspect security findings alongside UTF-8 byte counts and offline estimated token overhead.
+
+On our public GitHub repository, manifest.yml wires all five deterministic Forge actions into rovo:agent, rovo:mcp, and rovo:skill. Paired with our open-source SKILL.md specification, external MCP clients like Claude Code, Cursor, and Codex can invoke the exact same guardrails directly.
+
+Kestrel AI Guard is open source under the MIT license, verified with fourteen passing automated unit tests and official Forge manifest validation with zero errors, and ready to install on Jira Cloud via our Forge Sharing link. Thank you for watching.

@@ -5,3 +5,9 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+demo/*.mp4
+demo/*.mp3
+demo/*.wav
+demo/*.webm
+demo/*.png
+

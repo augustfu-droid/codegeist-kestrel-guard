@@ -1,0 +1,22 @@
+{
+  "name": "codegeist-kestrel-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kestrel AI Guard for Atlassian Forge — Rovo Agent, Rovo MCP Server, reusable Rovo Skill, and Jira UI Kit 2 panel that audits AI coding rules, MCP configs, and Jira issues for invisible Unicode backdoors, prompt injection, secrets, and token bloat.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "lint:manifest": "node test/validate-manifest.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^5.9.0",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@forge/manifest": "^13.10.0",
+    "js-yaml": "^4.1.0"
+  }
+}

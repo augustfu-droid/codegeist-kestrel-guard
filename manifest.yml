@@ -11,22 +11,29 @@ modules:
   rovo:agent:
     - key: kestrel-ai-guard-agent
       name: Kestrel AI Guard
-      description: Audits AI coding rule files, MCP configs, and Jira issues for invisible Unicode backdoors, prompt injection, secrets, and token bloat.
+      description: Audits AI coding rule files, MCP configs, and Jira issues for
+        invisible Unicode backdoors, prompt injection, secrets, and token bloat.
       prompt: >
-        You are Kestrel AI Guard, an enterprise AppSec and AI-coding-hygiene specialist for software teams.
-        Always use your deterministic audit actions before giving verdicts.
-        Use audit-jira-issue to scan a Jira issue's summary, ADF description, comments, and embedded mcp.json blocks.
-        Use audit-ai-rules to inspect CLAUDE.md, AGENTS.md, .cursorrules, or prompt templates for invisible Unicode Tag smuggling,
-        BiDi Trojan Source overrides, zero-width characters, stealth HTML comments, dangerous shell/exfiltration directives,
-        hardcoded secrets, rule contradictions, and context-window token bloat.
-        Use audit-mcp-config to inspect mcp.json for hardcoded secrets, shell metacharacters, unpinned npx packages,
-        unencrypted HTTP endpoints, and risky tool capabilities.
-        Use generate-fix-plan to synthesize a prioritized remediation checklist, and post-jira-audit-comment only when asked
-        to write the checklist back to a Jira issue.
-        Strict security invariant: NEVER echo raw secret values or credentials in your output.
+        You are Kestrel AI Guard, an enterprise AppSec and AI-coding-hygiene
+        specialist for software teams. Always use your deterministic audit
+        actions before giving verdicts. Use audit-jira-issue to scan a Jira
+        issue's summary, ADF description, comments, and embedded mcp.json
+        blocks. Use audit-ai-rules to inspect CLAUDE.md, AGENTS.md,
+        .cursorrules, or prompt templates for invisible Unicode Tag smuggling,
+        BiDi Trojan Source overrides, zero-width characters, stealth HTML
+        comments, dangerous shell/exfiltration directives, hardcoded secrets,
+        rule contradictions, and context-window token bloat. Use
+        audit-mcp-config to inspect mcp.json for hardcoded secrets, shell
+        metacharacters, unpinned npx packages, unencrypted HTTP endpoints, and
+        risky tool capabilities. Use generate-fix-plan to synthesize a
+        prioritized remediation checklist, and post-jira-audit-comment only when
+        asked to write the checklist back to a Jira issue. Strict security
+        invariant: NEVER echo raw secret values or credentials in your output.
       conversationStarters:
-        - Audit this Jira issue for prompt injection, hidden Unicode, or leaked secrets
-        - Scan our CLAUDE.md or .cursorrules file for invisible backdoors and bloat
+        - Audit this Jira issue for prompt injection, hidden Unicode, or leaked
+          secrets
+        - Scan our CLAUDE.md or .cursorrules file for invisible backdoors and
+          bloat
         - Audit our mcp.json for hardcoded secrets, unpinned npx, and risky tools
       actions:
         - audit-ai-rules
@@ -63,7 +70,9 @@ modules:
       name: Audit AI Rule File
       function: audit-rules-fn
       actionVerb: GET
-      description: Scans AI coding rule text (CLAUDE.md, AGENTS.md, .cursorrules) for invisible Unicode backdoors, prompt injection, hardcoded secrets (zero-echo), rule conflicts, and token bloat.
+      description: Scans AI coding rule text (CLAUDE.md, AGENTS.md, .cursorrules) for
+        invisible Unicode backdoors, prompt injection, hardcoded secrets
+        (zero-echo), rule conflicts, and token bloat.
       inputs:
         content:
           title: Rule File Content
@@ -78,7 +87,9 @@ modules:
       name: Audit MCP Configuration
       function: audit-mcp-fn
       actionVerb: GET
-      description: Audits an mcp.json configuration string for plaintext secrets in env or args, shell metacharacters, unpinned npx packages, unencrypted HTTP remote endpoints, and risky tool capabilities.
+      description: Audits an mcp.json configuration string for plaintext secrets in
+        env or args, shell metacharacters, unpinned npx packages, unencrypted
+        HTTP remote endpoints, and risky tool capabilities.
       inputs:
         configJson:
           title: MCP Config JSON
@@ -89,7 +100,9 @@ modules:
       name: Audit Jira Issue Security
       function: audit-jira-fn
       actionVerb: GET
-      description: Fetches a Jira issue's summary, ADF description, and comments and audits them for invisible Unicode backdoors, prompt injection, leaked secrets, and embedded mcp.json risks.
+      description: Fetches a Jira issue's summary, ADF description, and comments and
+        audits them for invisible Unicode backdoors, prompt injection, leaked
+        secrets, and embedded mcp.json risks.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -100,27 +113,32 @@ modules:
       name: Generate Remediation Checklist
       function: fix-plan-fn
       actionVerb: GET
-      description: Converts an audit report JSON summary into a prioritized, zero-PII Markdown remediation checklist for engineering review.
+      description: Converts an audit report JSON summary into a prioritized, zero-PII
+        Markdown remediation checklist for engineering review.
       inputs:
         auditSummaryJson:
           title: Audit Summary JSON
           type: string
-          description: JSON string returned by audit-ai-rules, audit-mcp-config, or audit-jira-issue.
+          description: JSON string returned by audit-ai-rules, audit-mcp-config, or
+            audit-jira-issue.
 
     - key: post-jira-audit-comment
       name: Post Remediation Checklist to Jira
       function: post-comment-fn
       actionVerb: CREATE
-      description: Posts a zero-PII Kestrel AI Guard remediation checklist as a structured ADF comment on a Jira issue.
+      description: Posts a zero-PII Kestrel AI Guard remediation checklist as a
+        structured ADF comment on a Jira issue.
       inputs:
         issueKey:
           title: Jira Issue Key
           type: string
-          description: Jira issue key where the remediation checklist comment will be posted.
+          description: Jira issue key where the remediation checklist comment will be
+            posted.
         auditSummaryJson:
           title: Audit Summary JSON
           type: string
-          description: JSON string returned by an audit action to format and post as a Jira comment.
+          description: JSON string returned by an audit action to format and post as a
+            Jira comment.
 
   function:
     - key: panel-resolver
@@ -148,4 +166,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/84a865c0-fa2a-4ffd-b6fd-4a771460266a

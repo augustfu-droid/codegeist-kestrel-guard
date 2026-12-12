@@ -25,7 +25,7 @@
     - **Title**: `Kestrel AI Guard — Deterministic Security & Rovo MCP Guardrails for Jira (Codegeist 2026)`
     - **Description**: `Kestrel AI Guard is an Atlassian Forge app (Runs on Atlassian, Node.js 22) unifying a native Jira UI Kit 2 Issue Panel, Rovo Custom Agent (rovo:agent), Rovo Skill (rovo:skill + open-source SKILL.md), and Atlassian Rovo MCP Server (rovo:mcp) to catch Rules File Backdoors (U+E0000-U+E007F Unicode tags, BiDi overrides, stealth HTML prompt injections), leaked credentials (Zero-Echo), unpinned npx MCP servers, and token bloat. Source: https://github.com/augustfu-droid/codegeist-kestrel-guard`
     - **Visibility / Audience**: `Public` · `No, it's not made for kids`
-- **Devpost Portal Status (`https://codegeist2026.devpost.com/`)**: **Pending Owner Check & Final Submit (Cloudflare Blocker)** — probing `https://codegeist2026.devpost.com/` with system Chrome returned `HTTP 403` Cloudflare security verification; stopped cleanly without bypassing. All Devpost copy-paste fields below are ready for the owner's final submit.
+- **Devpost Portal Status (`https://codegeist2026.devpost.com/`)**: ✅ **OFFICIALLY SUBMITTED (`2026-12-11`)** — Public project page live at `https://devpost.com/software/kestrel-ai-guard` (Main Track: `Apps for Software Teams`, Bonus Prize: `Best app with Atlassian MCP`, results expected ~`2027-02-15`).
 
 ---
 
